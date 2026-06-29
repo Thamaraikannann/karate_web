@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Japan Shito Kai Karate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="student">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <a href="index.html" class="logo logo--sm" aria-label="Japan Shito Kai Karate Academy — Home">
+          <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai logo" class="logo__img" width="44" height="44">
+          <span class="logo__text">Japan Shito Kai<em>Student Portal</em></span>
+        </a>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__link active">📊 My Dashboard</a>
+        <a href="achievements.html" class="sidebar__link">🏆 Achievements</a>
+        <a href="index.html" class="sidebar__link">🏠 Website</a>
+        <a href="login.html" class="sidebar__link" id="logoutBtn">🚪 Logout</a>
+      </nav>
+      <div class="sidebar__footer">
+        <span style="font-size:0.75rem;color:var(--gray);">Student Portal v6.0</span>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1>Student Dashboard</h1>
+        </div>
+        <div class="dashboard-topbar__user">
+          <span class="topbar-role">Student Portal</span>
+          <span>Welcome, <strong id="dashboardUserName">Student</strong></span>
+          <div class="dashboard-topbar__avatar" id="dashboardUserAvatar">S</div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="panel panel--profile">
+          <div class="panel__body">
+            <div class="profile-card">
+              <img class="profile-card__avatar" id="studentProfileAvatar" src="images/master_photo.png" alt="Student profile">
+              <div class="profile-card__info">
+                <h2 id="studentProfileName">Kohai Thamaraikannan G</h2>
+                <p id="studentProfileMeta" style="color:var(--gray);">Student ID: STU001 · Namakkal Main Dojo</p>
+                <div class="profile-meta">
+                  <div class="profile-meta__item">
+                    <span>Current Belt</span>
+                    <strong id="studentBeltMeta">Black Belt I DAN – Sho Dan</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Member Since</span>
+                    <strong id="studentMemberMeta">2024</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Instructor / Guide</span>
+                    <strong id="studentInstructorMeta">Japan Shito-Kai Karate-Do India</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Program</span>
+                    <strong id="studentProgramMeta">Shito-Kai Karate-Do</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Performance</span>
+                    <strong id="studentPerformanceMeta">Excellent</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Next Belt Exam</span>
+                    <strong id="studentNextExamMeta">15 July 2026</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-grid-3">
+          <div class="dash-col-main">
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Belt Progress</h2>
+                <span class="badge badge--success" id="beltStatusBadge">Black Belt Dan</span>
+              </div>
+              <div class="panel__body">
+                <p id="beltProgressText" style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem;">Progress toward Black Belt</p>
+                <div class="belt-progress" id="beltProgressDots"></div>
+                <div class="progress__label" style="margin-top:1.5rem;">
+                  <span>Grading readiness</span>
+                  <span id="gradingPct">0%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress__bar" id="gradingBar" style="width:0%"></div>
+                </div>
+                <ul class="checklist" id="studentChecklist" style="margin-top:1.25rem;"></ul>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Tournament &amp; Medals</h2>
+              </div>
+              <div class="panel__body">
+                <div id="studentAchievementsList" class="achievements-grid"></div>
+              </div>
+            </div>
+
+            <div class="panel panel--certificates">
+              <div class="panel__header">
+                <h2>Certificates &amp; Awards</h2>
+                <a href="achievements.html" class="btn btn--sm btn--outline">View All</a>
+              </div>
+              <div class="panel__body">
+                <p class="panel-hint">Click <strong>View Certificate</strong> for full details or <strong>Print Certificate</strong> for a premium print layout.</p>
+                <div class="cert-grid cert-grid--premium" id="certificatesGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-col-side">
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Attendance</h2>
+                <span class="badge badge--success" id="attendanceBadge">Excellent</span>
+              </div>
+              <div class="panel__body">
+                <div class="progress__label">
+                  <span>This period</span>
+                  <span id="attendanceLabel">92%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress__bar" id="attendanceBar" style="width:92%"></div>
+                </div>
+                <p id="attendanceDetail" style="color:var(--gray);font-size:0.85rem;margin-top:1rem;">46 present · 4 absent · 50 total sessions</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Fees Status</h2>
+              </div>
+              <div class="panel__body fees-card-body">
+                <div class="fees-card-row">
+                  <div>
+                    <strong class="fees-amount" id="feesAmount">₹800 / month</strong>
+                    <p id="feesProgram" style="color:var(--gray);font-size:0.85rem;">Karate Training</p>
+                  </div>
+                  <span class="badge badge--success" id="feesStatusBadge">Paid</span>
+                </div>
+                <p id="feesDueInfo" class="text-muted" style="font-size:0.85rem;margin-top:0.75rem;">Due date: Jul 1, 2026 · Status: Paid</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Upcoming Events</h2>
+              </div>
+              <div class="panel__body" id="studentEventsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="certificatePrintArea" class="certificate-print-area" aria-hidden="true"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

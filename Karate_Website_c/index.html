@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Japan Shito-Kai Karate-Do India — Premium karate academy in Namakkal. Kohai Thamaraikannan G, Black Belt I DAN – Sho Dan. Training at Erumapatti, Pavithram &amp; Namakkal.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="author" content="Kohai Thamaraikannan G">
+  <title>Japan Shito-Kai Karate Academy | Namakkal</title>
+  <link rel="icon" href="images/japan_shito_kai_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to main content</a>
+  <header class="header">
+    <div class="header__inner container--wide">
+      <a href="index.html" class="logo" aria-label="Japan Shito Kai Karate Academy — Home">
+        <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai logo" class="logo__img" width="52" height="52">
+        <span class="logo__text">Japan Shito Kai<em>Karate Academy</em></span>
+      </a>
+      <nav class="nav">
+        <a href="#home" class="nav__link active">Home</a>
+        <a href="#about" class="nav__link">Academy</a>
+        <a href="#guru" class="nav__link">Guru</a>
+        <a href="#profile" class="nav__link">Profile</a>
+        <a href="#achievements" class="nav__link">Certificates</a>
+        <a href="achievements.html" class="nav__link">All Awards</a>
+        <a href="#programs" class="nav__link">Locations</a>
+        <a href="#masters" class="nav__link">Masters</a>
+        <a href="#gallery" class="nav__link">Gallery</a>
+        <a href="#belts" class="nav__link">Belts</a>
+        <a href="#contact" class="nav__link">Admission</a>
+        <a href="login.html" class="btn btn--primary btn--sm">Portal Login</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Toggle menu" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section id="home" class="hero hero--luxury" aria-label="Welcome">
+      <canvas class="hero__particles" id="heroParticles" aria-hidden="true"></canvas>
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="hero__gradient"></div>
+        <div class="hero__mesh"></div>
+        <div class="hero__orb hero__orb--gold"></div>
+        <div class="hero__orb hero__orb--crimson"></div>
+      </div>
+
+      <div class="container container--wide hero__inner">
+        <header class="hero__brand hero__anim-item">
+          <img src="images/japan_shito_kai_logo.png" alt="Japan Shito-Kai logo" class="hero__logo" width="72" height="72" loading="eager">
+          <div class="hero__brand-text">
+            <span class="hero__brand-title">Japan Shito-Kai</span>
+            <span class="hero__brand-sub">Karate Academy · Namakkal</span>
+          </div>
+        </header>
+
+        <div class="hero__layout">
+          <div class="hero__copy">
+            <p class="hero__eyebrow hero__anim-item">Japan Shito-Kai Karate-Do India</p>
+            <h1 class="hero__title hero__anim-item">
+              Forge Your Spirit.
+              <span class="hero__title-accent">Live Karate.</span>
+            </h1>
+            <p class="hero__subheading hero__anim-item">
+              Train with <strong>Kohai Thamaraikannan G</strong>
+            </p>
+            <p class="hero__rank hero__anim-item">Black Belt I DAN (Sho Dan)</p>
+            <p class="hero__mentor hero__anim-item">
+              Under <strong>Hanshi D.M. Anandan</strong> · 8th Dan · Chief Technical Director
+            </p>
+
+            <div class="hero__actions hero__anim-item">
+              <a href="#contact" class="btn btn--hero-primary">
+                <span>Start Your Journey</span>
+              </a>
+              <a href="#programs" class="btn btn--hero-outline">View Locations</a>
+              <a href="login.html" class="btn btn--hero-ghost">Student Portal</a>
+            </div>
+
+            <div class="hero__stats hero__anim-item" id="heroStats" aria-label="Academy highlights">
+              <div class="hero__stat-card">
+                <strong class="hero__stat-value" data-count="2500" data-suffix="+">0</strong>
+                <span class="hero__stat-label">Students Trained</span>
+              </div>
+              <div class="hero__stat-card">
+                <strong class="hero__stat-value" data-count="15" data-suffix="+">0</strong>
+                <span class="hero__stat-label">Years Excellence</span>
+              </div>
+              <div class="hero__stat-card">
+                <strong class="hero__stat-value" data-count="48" data-suffix="">0</strong>
+                <span class="hero__stat-label">Tournament Medals</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__portrait-wrap hero__anim-item">
+            <div class="hero__portrait-glow" aria-hidden="true"></div>
+            <div class="hero__portrait-frame">
+              <div class="hero__portrait-border" aria-hidden="true"></div>
+              <img src="images/master_photo.png" alt="Kohai Thamaraikannan G — Black Belt I DAN (Sho Dan)" class="hero__portrait" width="440" height="540" loading="eager">
+              <div class="hero__portrait-plaque">
+                <span class="hero__portrait-plaque-rank">Sho Dan</span>
+                <span class="hero__portrait-plaque-belt">Black Belt I DAN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to academy section">
+        <span class="hero__scroll-line"></span>
+        <span class="hero__scroll-text">Explore</span>
+      </a>
+    </section>
+
+    <section id="about" class="section section--dark reveal">
+      <div class="container">
+        <span class="section-label">About Us</span>
+        <h2 class="section-title">The Academy of Champions</h2>
+        <div class="about__grid about__grid--champions">
+          <div class="about__image about__image--framed">
+            <img src="images/academy_champions.jpg" alt="Japan Shito-Kai academy champions united in training" class="site-img site-img--section" loading="lazy" width="800" height="600">
+          </div>
+          <div>
+            <p class="section-subtitle" style="margin-bottom:1.25rem;">
+              Japan Shito-Kai Karate Academy builds champions through discipline, respect, and traditional
+              Shito-ryu karate — where every student learns unity, focus, and class spirit.
+            </p>
+            <p style="color:var(--gray);margin-bottom:1.5rem;line-height:1.75;">
+              Our dojo culture celebrates bowing with respect, supporting teammates, and training with
+              sincerity. From first white belt to black belt dan grading, we honour traditional values
+              while preparing students for tournaments and life.
+            </p>
+            <div class="about__features">
+              <div class="about__feature">
+                <span class="about__feature-icon">🙏</span>
+                <div><strong>Discipline &amp; Respect</strong><p style="font-size:0.85rem;color:var(--gray);">Traditional dojo etiquette</p></div>
+              </div>
+              <div class="about__feature">
+                <span class="about__feature-icon">🥋</span>
+                <div><strong>Traditional Training</strong><p style="font-size:0.85rem;color:var(--gray);">Authentic Shito-Kai curriculum</p></div>
+              </div>
+              <div class="about__feature">
+                <span class="about__feature-icon">🤝</span>
+                <div><strong>Class Unity</strong><p style="font-size:0.85rem;color:var(--gray);">Train together, grow together</p></div>
+              </div>
+              <div class="about__feature">
+                <span class="about__feature-icon">🏆</span>
+                <div><strong>Champion Mindset</strong><p style="font-size:0.85rem;color:var(--gray);">Tournament &amp; grading ready</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="guru" class="section section--guru reveal">
+      <div class="container">
+        <span class="section-label section-label--red">Master / Guru</span>
+        <h2 class="section-title">Hanshi D.M. Anandan</h2>
+        <p class="section-subtitle" style="margin-bottom:2rem;">8th Dan · Senior Karate Master / Technical Guide</p>
+        <article class="guru-profile glass-card">
+          <div class="guru-profile__visual">
+            <img src="images/hanshi_anandan.jpg" alt="Hanshi D.M. Anandan — 8th Dan" class="guru-profile__photo site-img site-img--portrait" loading="lazy" width="400" height="500">
+            <span class="guru-profile__badge">8th Dan</span>
+          </div>
+          <div class="guru-profile__content">
+            <p class="guru-profile__desc">
+              Hanshi D.M. Anandan, 8th Dan, has been guiding Kohai Thamaraikannan G from childhood. His training,
+              discipline and blessings have shaped the karate journey, values, confidence and dedication of the student.
+            </p>
+            <p style="color:var(--gray);line-height:1.7;">
+              Under Hanshi’s technical guidance, students learn the deeper spirit of karate — humility before seniors,
+              courage in kumite, and lifelong commitment to improvement.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="profile" class="section section--master reveal">
+      <div class="container">
+        <span class="section-label section-label--red">Karate Practitioner</span>
+        <h2 class="section-title">Kohai Thamaraikannan G</h2>
+        <p class="section-subtitle" style="margin-bottom:2.5rem;">Black Belt I DAN – Sho Dan · Japan Shito-Kai Karate-Do India</p>
+        <article class="master-profile glass-card">
+          <div class="master-profile__visual">
+            <div class="master-profile__frame">
+              <img src="images/master_photo.png" alt="Kohai Thamaraikannan G" class="master-profile__photo site-img site-img--portrait" width="300" height="400" loading="lazy">
+              <span class="master-profile__badge">Black Belt I DAN</span>
+            </div>
+          </div>
+          <div class="master-profile__content">
+            <h3 class="master-profile__name">Kohai Thamaraikannan G</h3>
+            <p class="master-profile__role">Black Belt I DAN – Sho Dan<br>Karate Practitioner | Gokarido Karate Trainer<br>Japan Shito-Kai Karate-Do India</p>
+            <p class="master-profile__desc">
+              Tournament medals, academy honours, and continuous self-improvement through Shito-Kai Karate-Do —
+              training students with discipline and traditional values.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="achievements" class="section section--achievements reveal">
+      <div class="container">
+        <span class="section-label">Honours</span>
+        <h2 class="section-title">Achievements &amp; Certifications</h2>
+        <p class="section-subtitle" style="margin-bottom:2rem;">Click any certificate for full details.</p>
+        <div class="cert-awards-grid" id="homeAchievementsGrid"></div>
+        <p style="text-align:center;margin-top:1.5rem;">
+          <a href="achievements.html" class="btn btn--primary">View All Achievements</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="programs" class="section reveal">
+      <div class="container">
+        <span class="section-label">Training Locations</span>
+        <h2 class="section-title">Namakkal District Programs</h2>
+        <p class="section-subtitle" style="margin-bottom:2rem;">Location-based batches — select your nearest dojo.</p>
+        <div class="location-programs-grid" id="locationProgramsGrid"></div>
+      </div>
+    </section>
+
+    <section id="masters" class="section section--dark section--masters reveal">
+      <div class="container">
+        <span class="section-label">Leadership</span>
+        <h2 class="section-title">Masters &amp; Senior Instructors</h2>
+        <p class="section-subtitle masters-intro">Japan Shito-Kai technical leadership and certified black belt instructors guiding every dojo in Namakkal.</p>
+
+        <div class="masters-premium-grid" id="mastersFeaturedGrid" aria-label="Featured masters"></div>
+
+        <div class="masters-team-block reveal" id="mastersTeamBlock">
+          <div class="masters-team-block__header">
+            <span class="masters-team-block__label">United Strength</span>
+            <h3 class="masters-team-block__title">Black Belt Masters Team</h3>
+          </div>
+          <div class="masters-team-card" id="mastersGroupBanner">
+            <img src="images/master_group.jpg" alt="Black Belt Masters Team — Japan Shito-Kai Karate Academy" class="masters-team-card__img site-img" loading="lazy" width="1200" height="500">
+            <div class="masters-team-card__overlay">
+              <span class="masters-team-card__badge">🥋 Masters Team</span>
+              <p class="masters-team-card__tagline">Senior black belts united across Erumapatti, Pavithram &amp; Namakkal</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="masters-more-wrap" id="mastersMoreWrap" hidden>
+          <h3 class="masters-more__heading">Additional Instructors</h3>
+          <div class="masters-carousel-wrap">
+            <div class="masters-carousel" id="mastersCarousel"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="belts" class="section section--belts section--dark reveal">
+      <div class="container">
+        <span class="section-label">Belt Journey</span>
+        <h2 class="section-title">Your Path to Black Belt</h2>
+        <p class="section-subtitle belt-section__intro">Click any belt to view all students at that rank — sorted A–Z with photo, branch, and rank.</p>
+        <div class="belt-hierarchy">
+          <div class="belt-hierarchy__path" aria-hidden="true"></div>
+          <div class="belt-timeline belt-timeline--premium" id="beltTimelineInteractive" role="list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section counters reveal">
+      <div class="container">
+        <div class="grid-4" id="homepageStatsGrid"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section section--gallery reveal">
+      <div class="container">
+        <span class="section-label">Gallery</span>
+        <h2 class="section-title">Moments of Excellence</h2>
+        <p class="section-subtitle gallery-section__intro">Training, tournaments, awards, certificates, and masters — captured across our Namakkal dojos.</p>
+
+        <div class="gallery-filters" id="galleryFilters" role="tablist" aria-label="Filter gallery by category"></div>
+
+        <div class="gallery-masonry" id="galleryGrid" aria-live="polite"></div>
+        <p class="gallery-empty" id="galleryEmpty" hidden>No photos in this category yet.</p>
+      </div>
+    </section>
+
+    <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-labelledby="galleryLightboxTitle" hidden>
+      <div class="gallery-lightbox__backdrop" data-close-gallery-lightbox></div>
+      <button type="button" class="gallery-lightbox__close" id="galleryLightboxClose" aria-label="Close preview">&times;</button>
+      <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" id="galleryLightboxPrev" aria-label="Previous image">&#8249;</button>
+      <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" id="galleryLightboxNext" aria-label="Next image">&#8250;</button>
+      <div class="gallery-lightbox__dialog">
+        <div class="gallery-lightbox__stage">
+          <img src="" alt="" class="gallery-lightbox__img" id="galleryLightboxImg" width="1200" height="800">
+        </div>
+        <div class="gallery-lightbox__meta">
+          <span class="gallery-lightbox__category" id="galleryLightboxCategory"></span>
+          <h3 class="gallery-lightbox__title" id="galleryLightboxTitle"></h3>
+          <p class="gallery-lightbox__counter" id="galleryLightboxCounter"></p>
+        </div>
+      </div>
+    </div>
+
+    <section id="branches" class="section section--dark reveal">
+      <div class="container">
+        <span class="section-label">Locations</span>
+        <h2 class="section-title">Namakkal Branch Map</h2>
+        <p class="section-subtitle" style="margin-bottom:1.5rem;text-align:center;">Click a map pin or branch card to view students, masters, timings &amp; contact.</p>
+        <div class="branch-grid">
+          <div class="branch-map">
+            <div id="academyMap" class="academy-map" title="Training locations map"></div>
+          </div>
+          <div class="branch-list" id="homeBranchesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section--admission reveal">
+      <div class="container">
+        <span class="section-label">Admission</span>
+        <h2 class="section-title">Apply for Training</h2>
+        <p class="section-subtitle admission-intro">Submit your application online. Our team will review and contact you within 24 hours.</p>
+
+        <div class="admission-layout">
+          <aside class="admission-aside card">
+            <h3 class="admission-aside__title">Japan Shito-Kai Karate Academy</h3>
+            <ul class="admission-aside__list">
+              <li>Passport-size photo required</li>
+              <li>Choose your nearest Namakkal branch</li>
+              <li>Select the correct age category</li>
+              <li>Free trial class after approval</li>
+            </ul>
+            <div class="admission-aside__contact">
+              <strong><a href="tel:9342230603">9342230603</a></strong>
+              <a href="mailto:thamaraikannan20060415@gmail.com">thamaraikannan20060415@gmail.com</a>
+            </div>
+          </aside>
+
+          <form id="contactForm" class="admission-form card" enctype="multipart/form-data" novalidate>
+            <div class="admission-form__header">
+              <h3>Student Admission Application</h3>
+              <p>Fields marked <span class="admission-required">*</span> are required.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactStudentName">Student Full Name <span class="admission-required">*</span></label>
+                <input type="text" id="contactStudentName" class="form-control" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="contactParentName">Parent / Guardian Name</label>
+                <input type="text" id="contactParentName" class="form-control" autocomplete="name">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactAge">Age (years)</label>
+                <input type="number" id="contactAge" class="form-control" min="4" max="99" placeholder="e.g. 12">
+              </div>
+              <div class="form-group">
+                <label for="contactAgeCategory">Age Category <span class="admission-required">*</span></label>
+                <select id="contactAgeCategory" class="form-control" required></select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactLocation">Preferred Branch <span class="admission-required">*</span></label>
+              <select id="contactLocation" class="form-control" required></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactPhone">Mobile Number <span class="admission-required">*</span></label>
+                <input type="tel" id="contactPhone" class="form-control" required placeholder="9342230603" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email <span class="admission-required">*</span></label>
+                <input type="email" id="contactEmail" class="form-control" required placeholder="student@email.com" autocomplete="email">
+              </div>
+            </div>
+
+            <div class="form-group admission-photo-upload">
+              <label for="contactPhoto">Passport Size Photo <span class="admission-required">*</span></label>
+              <div class="admission-photo-upload__box">
+                <input type="file" id="contactPhoto" class="admission-photo-upload__input" accept="image/jpeg,image/png,image/webp" required>
+                <div class="admission-photo-upload__hint">
+                  <span class="admission-photo-upload__icon" aria-hidden="true">📷</span>
+                  <span>JPEG or PNG · max 800 KB · passport size</span>
+                </div>
+                <div id="contactPhotoPreview" class="enquiry-photo-preview admission-photo-preview"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Additional Notes (optional)</label>
+              <textarea id="contactMessage" class="form-control" rows="3" placeholder="Prior experience, preferred class timing, etc."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--admission-submit">Submit Application</button>
+            <p class="admission-form__fineprint">By submitting, you agree to be contacted by the academy regarding enrollment. Data is stored locally in this demo.</p>
+          </form>
+        </div>
+
+        <div class="admission-success card" id="admissionSuccess" hidden>
+          <div class="admission-success__icon" aria-hidden="true">✓</div>
+          <h3>Application Received</h3>
+          <p>Your admission application has been submitted successfully.</p>
+          <p class="admission-success__id">Application ID: <strong id="admissionSuccessId">—</strong></p>
+          <p class="text-muted">Status: <span class="badge badge--warning">Pending review</span></p>
+          <button type="button" class="btn btn--outline" id="admissionSuccessAnother">Submit another application</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--sm">
+            <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai logo" class="logo__img" width="56" height="56">
+            <span class="logo__text">Japan Shito Kai<em>Karate Academy</em></span>
+          </a>
+          <p>Premium Shito-Kai karate training across Namakkal — discipline, respect, and championship spirit.</p>
+          <p class="footer__contact">
+            <a href="tel:9342230603">9342230603</a><br>
+            <a href="mailto:thamaraikannan20060415@gmail.com">thamaraikannan20060415@gmail.com</a>
+          </p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <ul class="footer__links">
+            <li><a href="#about">Academy</a></li>
+            <li><a href="#guru">Guru</a></li>
+            <li><a href="#profile">Profile</a></li>
+            <li><a href="#achievements">Certificates</a></li>
+            <li><a href="achievements.html">All Awards</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Training</h4>
+          <ul class="footer__links">
+            <li><a href="#programs">Locations</a></li>
+            <li><a href="#belts">Belt Hierarchy</a></li>
+            <li><a href="#masters">Masters</a></li>
+            <li><a href="#contact">Admission</a></li>
+            <li><a href="login.html">Portal Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer__heading">Dojo Locations</h4>
+          <ul class="footer__links">
+            <li><a href="#branches">Erumapatti · 637013</a></li>
+            <li><a href="#branches">Pavithram · 637021</a></li>
+            <li><a href="#branches">Namakkal · 637001</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Japan Shito-Kai Karate-Do India — Kohai Thamaraikannan G</span>
+        <span>Portal v6.0 · Namakkal, Tamil Nadu</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="certPreviewModal">
+    <div class="modal modal--wide modal--cert">
+      <div class="modal__header">
+        <h3 id="certPreviewTitle">Certificate</h3>
+        <button type="button" class="modal__close" data-close-modal="certPreviewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body cert-preview-body" id="certPreviewBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="locationDetailModal">
+    <div class="modal modal--wide">
+      <div class="modal__header">
+        <h3 id="locationDetailTitle">Branch Details</h3>
+        <button type="button" class="modal__close" data-close-modal="locationDetailModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body" id="locationDetailBody"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="beltStudentsModal">
+    <div class="modal modal--wide modal--belt-roster">
+      <div class="modal__header belt-roster-modal__header">
+        <div class="belt-roster-modal__belt-visual" id="beltStudentsModalBadge" aria-hidden="true"></div>
+        <div class="belt-roster-modal__titles">
+          <h3 id="beltStudentsModalTitle">Belt Students</h3>
+          <p class="belt-roster-modal__subtitle" id="beltStudentsModalSubtitle">Sorted alphabetically A–Z</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal="beltStudentsModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body belt-roster-modal__body" id="beltStudentsModalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

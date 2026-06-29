@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Japan Shito-Kai Karate Academy portal — Admin, Student, and Parent login.">
+  <title>Portal Login | Japan Shito Kai Karate</title>
+  <link rel="icon" href="images/japan_shito_kai_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <header class="login-page__header">
+    <a href="index.html" class="logo logo--lg logo--center" aria-label="Japan Shito Kai Karate Academy — Home">
+      <span class="login-page__logo-wrap">
+        <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai Karate Academy logo" class="logo__img" width="88" height="88">
+      </span>
+      <span class="logo__text">Japan Shito Kai<em>Karate Academy</em></span>
+    </a>
+  </header>
+
+  <div class="login-page__title">
+    <h1>Academy Portal</h1>
+    <p>Sign in to your dashboard — Admin, Student, or Parent</p>
+  </div>
+
+  <div class="login-cards">
+    <div class="login-card login-card--admin">
+      <div class="login-card__icon">👑</div>
+      <h2>Admin Login</h2>
+      <p class="login-card__subtitle">Manage students, fees &amp; events</p>
+      <div id="adminLoginError" class="login-error"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" name="username" class="form-control" placeholder="Enter username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" name="password" class="form-control" placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary">Sign In as Admin</button>
+      </form>
+      <p class="login-card__demo">
+        Demo: <code>admin</code> / <code>admin123</code>
+      </p>
+    </div>
+
+    <div class="login-card login-card--student">
+      <div class="login-card__icon">🥋</div>
+      <h2>Student Login</h2>
+      <p class="login-card__subtitle">View belt progress &amp; attendance</p>
+      <div id="studentLoginError" class="login-error"></div>
+      <form id="studentLoginForm">
+        <div class="form-group">
+          <label for="studentUser">Username</label>
+          <input type="text" id="studentUser" name="username" class="form-control" placeholder="Enter username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="studentPass">Password</label>
+          <input type="password" id="studentPass" name="password" class="form-control" placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary">Sign In as Student</button>
+      </form>
+      <p class="login-card__demo">
+        Demo: <code>student</code> / <code>student123</code>
+      </p>
+    </div>
+
+    <div class="login-card login-card--parent">
+      <div class="login-card__icon">👨‍👩‍👧</div>
+      <h2>Parent Login</h2>
+      <p class="login-card__subtitle">Track your child's progress</p>
+      <div id="parentLoginError" class="login-error"></div>
+      <form id="parentLoginForm">
+        <div class="form-group">
+          <label for="parentUser">Username</label>
+          <input type="text" id="parentUser" name="username" class="form-control" placeholder="Enter username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="parentPass">Password</label>
+          <input type="password" id="parentPass" name="password" class="form-control" placeholder="Enter password" autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn--primary">Sign In as Parent</button>
+      </form>
+      <p class="login-card__demo">
+        Demo: <code>parent</code> / <code>parent123</code>
+      </p>
+    </div>
+  </div>
+
+  <div class="login-back">
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

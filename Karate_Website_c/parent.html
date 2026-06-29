@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Dashboard | Japan Shito Kai Karate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="parent">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <a href="index.html" class="logo logo--sm" aria-label="Japan Shito Kai Karate Academy — Home">
+          <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai logo" class="logo__img" width="44" height="44">
+          <span class="logo__text">Japan Shito Kai<em>Parent Portal</em></span>
+        </a>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__link active">📊 Family Dashboard</a>
+        <a href="achievements.html" class="sidebar__link">🏆 Achievements</a>
+        <a href="index.html" class="sidebar__link">🏠 Website</a>
+        <a href="login.html" class="sidebar__link" id="logoutBtn">🚪 Logout</a>
+      </nav>
+      <div class="sidebar__footer">
+        <span style="font-size:0.75rem;color:var(--gray);">Parent Portal v6.0</span>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1>Parent Dashboard</h1>
+        </div>
+        <div class="dashboard-topbar__user">
+          <span class="topbar-role">Parent Portal</span>
+          <span>Welcome, <strong id="dashboardUserName">Parent</strong></span>
+          <div class="dashboard-topbar__avatar" id="dashboardUserAvatar">P</div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <div class="panel panel--profile">
+          <div class="panel__body">
+            <div class="profile-card">
+              <img class="profile-card__avatar" id="childProfileAvatar" src="images/master_photo.png" alt="Child profile">
+              <div class="profile-card__info">
+                <h2 id="childProfileName">Kohai Thamaraikannan G</h2>
+                <p id="childProfileMeta" style="color:var(--gray);">Student ID: STU001 · Namakkal Main Dojo</p>
+                <div class="profile-meta">
+                  <div class="profile-meta__item">
+                    <span>Current Belt</span>
+                    <strong id="childBeltMeta">Black Belt I DAN – Sho Dan</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Age</span>
+                    <strong id="childAgeMeta">22 years</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Instructor / Guide</span>
+                    <strong id="childInstructorMeta">Japan Shito-Kai Karate-Do India</strong>
+                  </div>
+                  <div class="profile-meta__item">
+                    <span>Next Belt Exam</span>
+                    <strong id="childNextGrading">15 July 2026</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-cards">
+          <div class="stat-card stat-card--green">
+            <div>
+              <div class="stat-card__value" id="statAttendance">92%</div>
+              <div class="stat-card__label">Attendance</div>
+            </div>
+            <div class="stat-card__icon">📈</div>
+          </div>
+          <div class="stat-card stat-card--gold">
+            <div>
+              <div class="stat-card__value" id="statBelt">Black Belt I DAN</div>
+              <div class="stat-card__label">Current Belt</div>
+            </div>
+            <div class="stat-card__icon">🥋</div>
+          </div>
+          <div class="stat-card stat-card--green" id="statFeesCard">
+            <div>
+              <div class="stat-card__value" id="statFees">Paid</div>
+              <div class="stat-card__label">Fees Status</div>
+            </div>
+            <div class="stat-card__icon">💰</div>
+          </div>
+          <div class="stat-card stat-card--blue">
+            <div>
+              <div class="stat-card__value" id="statEvents">0</div>
+              <div class="stat-card__label">Upcoming Events</div>
+            </div>
+            <div class="stat-card__icon">📅</div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div>
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Child Progress</h2>
+                <span class="badge badge--success" id="progressBadge">Excellent</span>
+              </div>
+              <div class="panel__body">
+                <p id="childProgressText" style="color:var(--gray);font-size:0.9rem;margin-bottom:1rem;">Working toward Black Belt</p>
+                <div class="belt-progress" id="childBeltProgress"></div>
+                <div class="progress__label" style="margin-top:1.5rem;">
+                  <span>Grading readiness</span>
+                  <span id="childGradingPct">0%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress__bar" id="childGradingBar" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Attendance</h2>
+              </div>
+              <div class="panel__body">
+                <div class="progress__label">
+                  <span>This period</span>
+                  <span id="childAttendanceLabel">92%</span>
+                </div>
+                <div class="progress">
+                  <div class="progress__bar" id="childAttendanceBar" style="width:92%"></div>
+                </div>
+                <p id="childAttendanceDetail" style="color:var(--gray);font-size:0.85rem;margin-top:1rem;">46 present · 4 absent this period</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Tournament &amp; Medals</h2>
+              </div>
+              <div class="panel__body">
+                <div id="childAchievementsList" class="achievements-grid"></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Trainer Feedback</h2>
+              </div>
+              <div class="panel__body" id="parentFeedbackList"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Fees Details</h2>
+              </div>
+              <div class="panel__body">
+                <div class="fees-card-row" style="margin-bottom:1rem;">
+                  <div>
+                    <strong class="fees-amount" id="parentFeesAmount">₹800 / month</strong>
+                    <p id="parentFeesProgram" style="color:var(--gray);font-size:0.85rem;">Karate Training</p>
+                  </div>
+                  <span class="badge badge--success" id="parentFeesBadge">Paid</span>
+                </div>
+                <p id="parentFeesDue" class="text-muted" style="font-size:0.85rem;margin-bottom:1rem;">Due: Jul 1, 2026</p>
+                <div class="table-wrap">
+                  <table class="data-table" style="font-size:0.85rem;">
+                    <thead>
+                      <tr><th>Month</th><th>Amount</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="parentFeesTable"></tbody>
+                  </table>
+                </div>
+                <button type="button" class="btn btn--primary" style="width:100%;margin-top:1rem;" id="payNowBtn">Pay Now (Demo)</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Upcoming Activities</h2>
+              </div>
+              <div class="panel__body" id="parentEventsList"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Quick Actions</h2>
+              </div>
+              <div class="panel__body">
+                <div class="quick-actions">
+                  <a href="#" class="quick-action">
+                    <div class="quick-action__icon">💬</div>
+                    <div><strong>Message Instructor</strong><p>Send a question</p></div>
+                  </a>
+                  <a href="#" class="quick-action">
+                    <div class="quick-action__icon">📅</div>
+                    <div><strong>Book Private Lesson</strong><p>1-on-1 training</p></div>
+                  </a>
+                  <a href="#" class="quick-action">
+                    <div class="quick-action__icon">📄</div>
+                    <div><strong>Download Report</strong><p>Progress summary</p></div>
+                  </a>
+                  <a href="#" class="quick-action">
+                    <div class="quick-action__icon">🔔</div>
+                    <div><strong>Notification Settings</strong><p>Alerts &amp; reminders</p></div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

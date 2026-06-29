@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Japan Shito Kai Karate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <a href="index.html" class="logo logo--sm" aria-label="Japan Shito Kai Karate Academy — Home">
+          <img src="images/japan_shito_kai_logo.png" alt="Japan Shito Kai logo" class="logo__img" width="44" height="44">
+          <span class="logo__text">Japan Shito Kai<em>Admin Portal</em></span>
+        </a>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__link active" data-section="overview">📊 Control Panel</a>
+        <span class="sidebar__group-label">Academy Management</span>
+        <a href="#" class="sidebar__link" data-section="students">👥 Students</a>
+        <a href="#" class="sidebar__link" data-section="masters">🥋 Masters</a>
+        <a href="#" class="sidebar__link" data-section="locations">🏫 Branches</a>
+        <a href="#" class="sidebar__link" data-section="belts">🎖 Belts</a>
+        <a href="#" class="sidebar__link" data-section="achievements">📜 Certificates</a>
+        <a href="#" class="sidebar__link" data-section="awards">🏅 Awards</a>
+        <a href="#" class="sidebar__link" data-section="gallery">🖼 Gallery</a>
+        <span class="sidebar__group-label">Operations</span>
+        <a href="#" class="sidebar__link" data-section="attendance">✅ Attendance</a>
+        <a href="#" class="sidebar__link" data-section="fees">💰 Fees</a>
+        <a href="#" class="sidebar__link" data-section="beltexams">📋 Belt Exams</a>
+        <a href="#" class="sidebar__link" data-section="events">📅 Events</a>
+        <a href="#" class="sidebar__link" data-section="certificates">🎓 Issue Certificates</a>
+        <a href="#" class="sidebar__link" data-section="branches">📍 Branch Registry</a>
+        <a href="#" class="sidebar__link" data-section="enquiries">📩 Admissions</a>
+        <a href="#" class="sidebar__link" data-section="sitestats">📈 Site Statistics</a>
+        <a href="index.html" class="sidebar__link">🌐 View Website</a>
+        <a href="login.html" class="sidebar__link" id="logoutBtn">🚪 Logout</a>
+      </nav>
+      <div class="sidebar__footer">
+        <span style="font-size:0.75rem;color:var(--gray);">Academy Panel · localStorage</span>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">☰</button>
+          <h1 id="adminPageTitle">Academy Control Panel</h1>
+        </div>
+        <div class="dashboard-topbar__user">
+          <span class="topbar-role">Administrator</span>
+          <span>Welcome, <strong id="dashboardUserName">Admin</strong></span>
+          <div class="dashboard-topbar__avatar" id="dashboardUserAvatar">A</div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+        <!-- Control Panel Dashboard -->
+        <div id="section-overview" class="dashboard-section">
+          <div class="control-panel-hero glass-card">
+            <div class="control-panel-hero__text">
+              <span class="control-panel-hero__label">Japan Shito-Kai · Namakkal</span>
+              <h2 class="control-panel-hero__title">Academy Control Panel</h2>
+              <p class="control-panel-hero__desc">Manage students, masters, branches, belts, certificates, awards, and gallery. All data is stored in <strong>localStorage</strong> and syncs to the public website.</p>
+            </div>
+            <div class="control-panel-hero__meta">
+              <span class="control-panel-hero__pill">● Live</span>
+              <span id="controlPanelLastSync" class="control-panel-hero__sync">—</span>
+            </div>
+          </div>
+
+          <div class="control-kpi-grid">
+            <article class="control-kpi control-kpi--students">
+              <div class="control-kpi__icon" aria-hidden="true">👥</div>
+              <div class="control-kpi__body">
+                <div class="control-kpi__value" id="statTotalStudents">0</div>
+                <div class="control-kpi__label">Enrolled Students</div>
+              </div>
+              <button type="button" class="control-kpi__link" data-goto="students">Manage →</button>
+            </article>
+            <article class="control-kpi control-kpi--branches">
+              <div class="control-kpi__icon" aria-hidden="true">🏫</div>
+              <div class="control-kpi__body">
+                <div class="control-kpi__value" id="statTotalBranches">0</div>
+                <div class="control-kpi__label">Academy Branches</div>
+              </div>
+              <button type="button" class="control-kpi__link" data-goto="locations">Manage →</button>
+            </article>
+            <article class="control-kpi control-kpi--medals">
+              <div class="control-kpi__icon" aria-hidden="true">🏅</div>
+              <div class="control-kpi__body">
+                <div class="control-kpi__value" id="statTotalMedals">0</div>
+                <div class="control-kpi__label">Tournament Medals</div>
+              </div>
+              <button type="button" class="control-kpi__link" data-goto="awards">Manage →</button>
+            </article>
+            <article class="control-kpi control-kpi--masters">
+              <div class="control-kpi__icon" aria-hidden="true">🥋</div>
+              <div class="control-kpi__body">
+                <div class="control-kpi__value" id="statTotalMasters">0</div>
+                <div class="control-kpi__label">Masters &amp; Instructors</div>
+              </div>
+              <button type="button" class="control-kpi__link" data-goto="masters">Manage →</button>
+            </article>
+          </div>
+
+          <div class="stat-cards stat-cards--admin stat-cards--secondary">
+            <div class="stat-card stat-card--red">
+              <div>
+                <div class="stat-card__value" id="statFeesPending">0</div>
+                <div class="stat-card__label">Fees Pending</div>
+              </div>
+              <div class="stat-card__icon">💰</div>
+            </div>
+            <div class="stat-card stat-card--blue">
+              <div>
+                <div class="stat-card__value" id="statUpcomingEvents">0</div>
+                <div class="stat-card__label">Upcoming Events</div>
+              </div>
+              <div class="stat-card__icon">📅</div>
+            </div>
+            <div class="stat-card stat-card--green">
+              <div>
+                <div class="stat-card__value" id="statAvgAttendance">0%</div>
+                <div class="stat-card__label">Avg Attendance</div>
+              </div>
+              <div class="stat-card__icon">📈</div>
+            </div>
+            <div class="stat-card stat-card--gold">
+              <div>
+                <div class="stat-card__value" id="statTotalCertificates">0</div>
+                <div class="stat-card__label">Certs Issued</div>
+              </div>
+              <div class="stat-card__icon">📜</div>
+            </div>
+            <div class="stat-card stat-card--gold">
+              <div>
+                <div class="stat-card__value" id="statPendingEnquiries">0</div>
+                <div class="stat-card__label">Pending Enquiries</div>
+              </div>
+              <div class="stat-card__icon">📩</div>
+            </div>
+            <div class="stat-card stat-card--blue">
+              <div>
+                <div class="stat-card__value" id="statGalleryItems">0</div>
+                <div class="stat-card__label">Gallery Photos</div>
+              </div>
+              <div class="stat-card__icon">🖼</div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Recent Activities</h2>
+                <button type="button" class="btn btn--sm btn--outline" id="clearActivityLogBtn" title="Clear activity history">Clear</button>
+              </div>
+              <div class="panel__body panel__body--flush">
+                <ul class="activity-feed" id="adminRecentActivities"></ul>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Manage Modules</h2>
+              </div>
+              <div class="panel__body">
+                <div class="control-modules" id="controlModulesGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Upcoming Events</h2>
+                <button type="button" class="btn btn--sm btn--outline" id="overviewManageEvents">Manage</button>
+              </div>
+              <div class="panel__body" id="overviewEventsList"></div>
+            </div>
+            <div class="panel">
+              <div class="panel__header">
+                <h2>Branch Overview</h2>
+                <button type="button" class="btn btn--sm btn--outline" data-goto="locations">View All</button>
+              </div>
+              <div class="panel__body" id="overviewBranches"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Students -->
+        <div id="section-students" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Student Management</h2>
+              <div class="search-bar">
+                <input type="search" id="studentSearch" class="form-control" placeholder="Search name, ID, belt, branch...">
+                <button type="button" class="btn btn--primary" id="addStudentBtn">+ Add Student</button>
+              </div>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Add, edit, change belt, or delete students. Belt groups on the homepage update automatically (sorted A–Z per belt).</p>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Belt</th>
+                      <th>Branch</th>
+                      <th>Monthly Fee</th>
+                      <th>Fees Status</th>
+                      <th>Attendance</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance -->
+        <div id="section-attendance" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Attendance Management</h2>
+              <div class="search-bar">
+                <input type="search" id="attendanceSearch" class="form-control" placeholder="Search student...">
+              </div>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Click <strong>Present</strong> or <strong>Absent</strong> to record a session. Attendance percentage updates automatically and saves to localStorage.</p>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="data-table data-table--attendance">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Present / Absent</th>
+                      <th>Percentage</th>
+                      <th>Mark Session</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attendanceTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fees -->
+        <div id="section-fees" class="dashboard-section" style="display:none;">
+          <div class="stat-cards stat-cards--compact">
+            <div class="stat-card stat-card--gold">
+              <div>
+                <div class="stat-card__value" id="statFeesUnpaid">0</div>
+                <div class="stat-card__label">Unpaid Accounts</div>
+              </div>
+              <div class="stat-card__icon">⏳</div>
+            </div>
+            <div class="stat-card stat-card--red">
+              <div>
+                <div class="stat-card__value" id="statFeesOverdue">0</div>
+                <div class="stat-card__label">Overdue</div>
+              </div>
+              <div class="stat-card__icon">⚠</div>
+            </div>
+            <div class="stat-card stat-card--green">
+              <div>
+                <div class="stat-card__value" id="statFeesPaid">0</div>
+                <div class="stat-card__label">Paid This Cycle</div>
+              </div>
+              <div class="stat-card__icon">✓</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Fees Management</h2>
+              <p class="panel-hint" style="margin:0;">Edit monthly amount, status, and due date. Changes save to localStorage instantly.</p>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="data-table data-table--fees">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>ID</th>
+                      <th>Monthly (₹)</th>
+                      <th>Status</th>
+                      <th>Due Date</th>
+                      <th>Branch</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="feesOverviewBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Events -->
+        <div id="section-events" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Event Management</h2>
+              <button type="button" class="btn btn--primary" id="addEventBtn">+ Add Event</button>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Add belt exams, tournaments, and camps. Events appear on Student and Parent dashboards automatically.</p>
+              <div id="eventsListAdmin" class="admin-events-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificates -->
+        <div id="section-certificates" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Certificate Management</h2>
+              <button type="button" class="btn btn--primary" id="addCertificateBtn">+ Issue Certificate</button>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Award certificates to students. They appear on the student dashboard with a premium print layout.</p>
+              <div class="form-row" style="margin-bottom:1.25rem;">
+                <div class="form-group" style="margin-bottom:0;flex:1;">
+                  <label for="certFilterStudent">Filter by student</label>
+                  <select id="certFilterStudent" class="form-control"></select>
+                </div>
+              </div>
+              <div id="adminCertificatesList" class="admin-cert-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branches -->
+        <div id="section-branches" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Branch Management</h2>
+              <button type="button" class="btn btn--primary" id="addBranchBtn">+ Add Branch</button>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Manage dojo branches with location, instructor, and class timings. Used in student enrollment and overview.</p>
+              <div id="branchesListAdmin" class="branch-grid-admin"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admission Applications -->
+        <div id="section-enquiries" class="dashboard-section" style="display:none;">
+          <div class="stat-cards stat-cards--compact admission-stats">
+            <div class="stat-card stat-card--gold">
+              <div>
+                <div class="stat-card__value" id="admissionStatPending">0</div>
+                <div class="stat-card__label">Pending Review</div>
+              </div>
+              <div class="stat-card__icon">⏳</div>
+            </div>
+            <div class="stat-card stat-card--green">
+              <div>
+                <div class="stat-card__value" id="admissionStatApproved">0</div>
+                <div class="stat-card__label">Approved</div>
+              </div>
+              <div class="stat-card__icon">✓</div>
+            </div>
+            <div class="stat-card stat-card--red">
+              <div>
+                <div class="stat-card__value" id="admissionStatRejected">0</div>
+                <div class="stat-card__label">Rejected</div>
+              </div>
+              <div class="stat-card__icon">✕</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Admission Applications</h2>
+              <div class="search-bar">
+                <input type="search" id="admissionSearch" class="form-control" placeholder="Search name, ID, phone…" style="max-width:240px;">
+                <select id="enquiryFilterStatus" class="form-control" style="max-width:200px;">
+                  <option value="">All statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Approved">Approved</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Review applications from the public admission form. Approve to accept enrollment or reject with optional notes. All data is stored in <strong>localStorage</strong>.</p>
+            </div>
+            <div class="panel__body panel__body--flush">
+              <div class="table-wrap">
+                <table class="data-table data-table--admissions">
+                  <thead>
+                    <tr>
+                      <th>Photo</th>
+                      <th>Applicant</th>
+                      <th>Age / Category</th>
+                      <th>Branch</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="enquiriesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <div id="section-gallery" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Gallery Management</h2>
+              <button type="button" class="btn btn--primary" id="addGalleryBtn">+ Add Gallery Item</button>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Add photos with title, category, and image file. Categories: Training, Tournaments, Awards, Certificates, Masters. Featured items use a taller masonry tile.</p>
+              <div id="galleryListAdmin" class="gallery-grid-admin"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards (student medals & tournaments) -->
+        <div id="section-awards" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Awards &amp; Tournament Medals</h2>
+              <button type="button" class="btn btn--primary" id="addAwardBtn">+ Add Award</button>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Record tournament medals, honours, and student achievements. Medal totals on the dashboard include site statistics and per-student awards.</p>
+              <div class="form-row" style="margin-bottom:1.25rem;">
+                <div class="form-group" style="margin-bottom:0;flex:1;">
+                  <label for="achievementFilterStudent">Filter by student</label>
+                  <select id="achievementFilterStudent" class="form-control"></select>
+                </div>
+              </div>
+              <div id="achievementsListAdmin" class="admin-cert-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificates (public website gallery) -->
+        <div id="section-achievements" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Certificates — Website Gallery</h2>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint cms-hint">Edit certificates shown on the homepage and <a href="achievements.html">achievements page</a>. Image files go in <code>images/</code> folder.</p>
+              <form id="certificateCmsForm" class="admin-quick-form glass-card">
+                <input type="hidden" id="certCmsEditSlug">
+                <div class="form-group">
+                  <label for="certCmsTitle">Certificate title *</label>
+                  <input type="text" id="certCmsTitle" class="form-control" required>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="certCmsYear">Year *</label>
+                    <input type="text" id="certCmsYear" class="form-control" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="certCmsLevel">Level / tag *</label>
+                    <input type="text" id="certCmsLevel" class="form-control" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="certCmsSlug">URL slug (optional)</label>
+                  <input type="text" id="certCmsSlug" class="form-control" placeholder="black-belt-shodan">
+                </div>
+                <div class="form-group">
+                  <label for="certCmsOrg">Organization</label>
+                  <input type="text" id="certCmsOrg" class="form-control">
+                </div>
+                <div class="form-group">
+                  <label for="certCmsDescription">Description</label>
+                  <textarea id="certCmsDescription" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="certCmsImage">Image filename</label>
+                    <input type="text" id="certCmsImage" class="form-control" placeholder="black_belt_certificate.png">
+                  </div>
+                  <div class="form-group">
+                    <label for="certCmsSkills">Skills (comma-separated)</label>
+                    <input type="text" id="certCmsSkills" class="form-control">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn--primary">Save Certificate</button>
+                <button type="button" class="btn btn--outline" id="resetCertCmsFormBtn">Clear</button>
+              </form>
+              <h3 style="margin:1.5rem 0 0.75rem;font-size:1rem;color:var(--gold-light);">All site certificates</h3>
+              <div id="adminCertificatesCmsList" class="admin-cert-list"></div>
+              <h3 style="margin:1.5rem 0 0.75rem;font-size:1rem;color:var(--gold-light);">Quick add</h3>
+              <form id="adminAchievementQuickForm" class="admin-quick-form glass-card">
+                <h3 class="admin-quick-form__title">Add Achievement</h3>
+                <div class="form-group">
+                  <label for="achievementQuickTitle">Achievement title *</label>
+                  <input type="text" id="achievementQuickTitle" class="form-control" required placeholder="Karate Maanavar Viruthu – 2026">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="achievementQuickYear">Year *</label>
+                    <input type="text" id="achievementQuickYear" class="form-control" required placeholder="2026">
+                  </div>
+                  <div class="form-group">
+                    <label for="achievementQuickLevel">Level *</label>
+                    <input type="text" id="achievementQuickLevel" class="form-control" required placeholder="National / Honour">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="achievementQuickOrg">Organization</label>
+                  <input type="text" id="achievementQuickOrg" class="form-control" placeholder="Japan Shito-Kai Karate-Do India">
+                </div>
+                <div class="form-group">
+                  <label for="achievementQuickDescription">Description</label>
+                  <textarea id="achievementQuickDescription" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="achievementQuickImage">Image file name</label>
+                  <input type="text" id="achievementQuickImage" class="form-control" placeholder="karate_maanavar_2026.png">
+                </div>
+                <div class="form-group">
+                  <label for="achievementQuickSkills">Skills / values (comma-separated)</label>
+                  <input type="text" id="achievementQuickSkills" class="form-control" placeholder="Discipline, Focus, Respect">
+                </div>
+                <div class="form-group">
+                  <label for="achievementQuickStudent">Also assign to student (optional)</label>
+                  <select id="achievementQuickStudent" class="form-control"></select>
+                </div>
+                <button type="submit" class="btn btn--primary">Save Achievement</button>
+              </form>
+              <h3 style="margin:1.5rem 0 0.75rem;font-size:1rem;color:var(--gold-light);">Custom catalog entries</h3>
+              <div id="adminCatalogAchievementsList" class="admin-cert-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branches (map & locations) -->
+        <div id="section-locations" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header"><h2>Branch Management — Namakkal</h2></div>
+            <div class="panel__body">
+              <p class="panel-hint">Add or edit branches (Erumapatti, Pavithram, Namakkal, or new). Map pins and branch cards update automatically on the homepage.</p>
+              <form id="locationAdminForm" class="admin-quick-form glass-card">
+                <input type="hidden" id="locationId">
+                <div class="form-row">
+                  <div class="form-group"><label for="locationName">Place name</label><input type="text" id="locationName" class="form-control" required></div>
+                  <div class="form-group"><label for="locationDistrict">District</label><input type="text" id="locationDistrict" class="form-control" value="Namakkal"></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label for="locationPincode">Pincode</label><input type="text" id="locationPincode" class="form-control"></div>
+                  <div class="form-group"><label for="locationStudentCount">Student count</label><input type="number" id="locationStudentCount" class="form-control" min="0"></div>
+                </div>
+                <div class="form-group"><label for="locationAddress">Full address</label><input type="text" id="locationAddress" class="form-control"></div>
+                <div class="form-group"><label for="locationTiming">Class timing</label><input type="text" id="locationTiming" class="form-control"></div>
+                <div class="form-group"><label for="locationInstructors">Instructors (comma-separated)</label><input type="text" id="locationInstructors" class="form-control"></div>
+                <div class="form-group"><label for="locationMasters">Master list (comma-separated)</label><input type="text" id="locationMasters" class="form-control"></div>
+                <div class="form-row">
+                  <div class="form-group"><label for="locationPhone">Contact phone</label><input type="tel" id="locationPhone" class="form-control" placeholder="9342230603"></div>
+                  <div class="form-group"><label for="locationEmail">Contact email</label><input type="email" id="locationEmail" class="form-control" placeholder="thamaraikannan20060415@gmail.com"></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label for="locationLat">Latitude</label><input type="text" id="locationLat" class="form-control"></div>
+                  <div class="form-group"><label for="locationLng">Longitude</label><input type="text" id="locationLng" class="form-control"></div>
+                </div>
+                <button type="submit" class="btn btn--primary">Save Branch / Location</button>
+                <button type="button" class="btn btn--outline" id="resetLocationFormBtn">Clear</button>
+              </form>
+              <div id="adminLocationsList" class="admin-cert-list" style="margin-top:1.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Masters -->
+        <div id="section-masters" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header"><h2>Masters &amp; Senior Instructors</h2></div>
+            <div class="panel__body">
+              <form id="masterAdminForm" class="admin-quick-form glass-card">
+                <input type="hidden" id="masterId">
+                <div class="form-group"><label for="masterName">Name</label><input type="text" id="masterName" class="form-control" required></div>
+                <div class="form-row">
+                  <div class="form-group"><label for="masterBelt">Belt / Rank</label><input type="text" id="masterBelt" class="form-control"></div>
+                  <div class="form-group"><label for="masterRole">Role</label><input type="text" id="masterRole" class="form-control"></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label for="masterLocation">Location</label><input type="text" id="masterLocation" class="form-control"></div>
+                  <div class="form-group"><label for="masterImage">Image file (in images/)</label><input type="text" id="masterImage" class="form-control" placeholder="master_group.jpg"></div>
+                </div>
+                <button type="submit" class="btn btn--primary">Save Master Card</button>
+                <button type="button" class="btn btn--outline" id="resetMasterFormBtn">Clear</button>
+              </form>
+              <div id="adminMastersList" class="admin-cert-list" style="margin-top:1.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CMS Site Statistics -->
+        <div id="section-sitestats" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header"><h2>CMS — Site Statistics</h2></div>
+            <div class="panel__body">
+              <p class="panel-hint cms-hint">Edits save to <strong>localStorage</strong> and update the homepage hero, counter bar, and open website tabs automatically — no backend required.</p>
+              <form id="cmsStatsForm" class="admin-quick-form glass-card">
+                <div class="cms-stat-grid">
+                  <div class="form-group">
+                    <label for="cms_stat_students">Total Students Trained</label>
+                    <input type="number" id="cms_stat_students" class="form-control" min="0" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_suffix_students">Suffix</label>
+                    <input type="text" id="cms_suffix_students" class="form-control" value="+">
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_stat_medals">Total Tournament Medals</label>
+                    <input type="number" id="cms_stat_medals" class="form-control" min="0" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_suffix_medals">Suffix</label>
+                    <input type="text" id="cms_suffix_medals" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_stat_branches">Total Academy Branches</label>
+                    <input type="number" id="cms_stat_branches" class="form-control" min="0" required>
+                    <button type="button" class="btn btn--sm btn--outline" id="cmsSyncBranchesBtn" style="margin-top:0.5rem;">Sync from locations count</button>
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_suffix_branches">Suffix</label>
+                    <input type="text" id="cms_suffix_branches" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_stat_satisfaction">Parent Satisfaction %</label>
+                    <input type="number" id="cms_stat_satisfaction" class="form-control" min="0" max="100" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cms_suffix_satisfaction">Suffix</label>
+                    <input type="text" id="cms_suffix_satisfaction" class="form-control" value="%">
+                  </div>
+                </div>
+                <div id="cmsStatsPreview" class="cms-stats-preview"></div>
+                <button type="submit" class="btn btn--primary">Save Site Statistics</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Belts -->
+        <div id="section-belts" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header"><h2>Belt Hierarchy</h2></div>
+            <div class="panel__body">
+              <p class="panel-hint">Manage belt steps on the homepage timeline. Student lists per belt come from the <strong>Students</strong> section (belt field).</p>
+              <form id="beltCmsForm" class="admin-quick-form glass-card">
+                <input type="hidden" id="beltEditKey">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="beltKey">Belt key (unique)</label>
+                    <input type="text" id="beltKey" class="form-control" placeholder="white" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="beltLetter">Circle letter</label>
+                    <input type="text" id="beltLetter" class="form-control" maxlength="3" placeholder="W">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="beltLabel">Display label</label>
+                  <input type="text" id="beltLabel" class="form-control" placeholder="White Belt" required>
+                </div>
+                <div class="form-group">
+                  <label for="beltStepClass">CSS class (optional)</label>
+                  <input type="text" id="beltStepClass" class="form-control" placeholder="belt-step--white">
+                </div>
+                <button type="submit" class="btn btn--primary">Save Belt Step</button>
+                <button type="button" class="btn btn--outline" id="resetBeltFormBtn">Clear</button>
+                <button type="button" class="btn btn--outline" id="resetBeltsDefaultBtn">Reset defaults</button>
+              </form>
+              <div id="adminBeltsList" class="admin-cert-list" style="margin-top:1.5rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Belt Exams -->
+        <div id="section-beltexams" class="dashboard-section" style="display:none;">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Belt Exam Management</h2>
+            </div>
+            <div class="panel__body">
+              <p class="panel-hint">Set a global next belt exam date for all students, or customize dates per student. Dates appear on Student and Parent dashboards.</p>
+              <div class="belt-exam-global glass-card" style="padding:1.25rem;margin-bottom:1.5rem;">
+                <h3 style="color:var(--gold-light);margin:0 0 1rem;font-size:1rem;">Global Next Belt Exam</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="globalBeltExamDate">Exam Date</label>
+                    <input type="date" id="globalBeltExamDate" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="globalBeltExamTitle">Exam Title</label>
+                    <input type="text" id="globalBeltExamTitle" class="form-control" placeholder="Red Belt Grading Exam">
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:0.5rem;">
+                  <button type="button" class="btn btn--primary" id="saveGlobalBeltExamBtn">Save Global Settings</button>
+                  <button type="button" class="btn btn--outline" id="applyGlobalBeltExamBtn">Apply Date to All Students</button>
+                </div>
+              </div>
+              <div class="panel__header" style="padding:0 0 1rem;border:none;">
+                <h3 style="margin:0;font-size:1rem;color:var(--gold-light);">Per-Student Exam Dates</h3>
+                <button type="button" class="btn btn--sm btn--primary" id="saveAllBeltExamsBtn">Save All Dates</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Name</th>
+                      <th>Belt</th>
+                      <th>Next Exam Date</th>
+                      <th>Displayed As</th>
+                    </tr>
+                  </thead>
+                  <tbody id="beltExamTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="certificatePrintArea" class="certificate-print-area" aria-hidden="true"></div>
+
+  <!-- Student Modal -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="modalTitle">Add Student</h3>
+        <button type="button" class="modal__close" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="studentForm">
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="formId">Student ID</label>
+            <input type="text" id="formId" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label for="formName">Full Name *</label>
+            <input type="text" id="formName" class="form-control" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formAge">Age</label>
+              <input type="number" id="formAge" class="form-control" min="4" max="99">
+            </div>
+            <div class="form-group">
+              <label for="formBelt">Belt</label>
+              <select id="formBelt" class="form-control">
+                <option value="">Loading belts…</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formBranch">Branch</label>
+              <select id="formBranch" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="formProgram">Program</label>
+              <select id="formProgram" class="form-control">
+                <option>Karate Training</option>
+                <option>Little Dragons</option>
+                <option>Youth Warriors</option>
+                <option>Adult Elite</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formMonthlyFee">Monthly Fee (₹)</label>
+              <input type="number" id="formMonthlyFee" class="form-control" min="0" step="50" placeholder="800">
+            </div>
+            <div class="form-group">
+              <label for="formFeesDueDate">Due Date</label>
+              <input type="date" id="formFeesDueDate" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="formFees">Fees Status</label>
+            <select id="formFees" class="form-control">
+              <option>Paid</option>
+              <option>Pending</option>
+              <option>Overdue</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formPhone">Phone</label>
+              <input type="tel" id="formPhone" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="formEmail">Email</label>
+              <input type="email" id="formEmail" class="form-control">
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-overlay" id="eventModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="eventModalTitle">Add Event</h3>
+        <button type="button" class="modal__close" id="closeEventModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="eventForm">
+        <div class="modal__body">
+          <input type="hidden" id="eventId">
+          <div class="form-group">
+            <label for="eventTitle">Event Name *</label>
+            <input type="text" id="eventTitle" class="form-control" required placeholder="e.g. Belt Grading Exam">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventType">Event Type</label>
+              <select id="eventType" class="form-control">
+                <option>Belt Exam</option>
+                <option>Tournament</option>
+                <option>Camp</option>
+                <option>Seminar</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="eventDate">Date *</label>
+              <input type="date" id="eventDate" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventTime">Time</label>
+              <input type="text" id="eventTime" class="form-control" placeholder="10:00 AM">
+            </div>
+            <div class="form-group">
+              <label for="eventLocation">Location</label>
+              <input type="text" id="eventLocation" class="form-control" placeholder="Namakkal Main Dojo">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eventDescription">Description</label>
+            <textarea id="eventDescription" class="form-control" rows="3" placeholder="Event details for students and parents..."></textarea>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelEventModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fees Modal -->
+  <div class="modal-overlay" id="feesModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="feesModalTitle">Edit Fees</h3>
+        <button type="button" class="modal__close" id="closeFeesModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="feesForm">
+        <div class="modal__body">
+          <input type="hidden" id="feesStudentId">
+          <div class="form-group">
+            <label>Student</label>
+            <p id="feesStudentName" style="color:var(--gold);font-weight:600;margin:0;"></p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="feesMonthlyAmount">Monthly Fee (₹)</label>
+              <input type="number" id="feesMonthlyAmount" class="form-control" min="0" step="50" required>
+            </div>
+            <div class="form-group">
+              <label for="feesStatus">Fees Status</label>
+              <select id="feesStatus" class="form-control">
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Overdue</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="feesDueDate">Due Date</label>
+            <input type="date" id="feesDueDate" class="form-control" required>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelFeesModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Fees</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div class="modal-overlay" id="certificateModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="certificateModalTitle">Issue Certificate</h3>
+        <button type="button" class="modal__close" id="closeCertificateModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="certificateForm">
+        <div class="modal__body">
+          <input type="hidden" id="certEditStudentId">
+          <input type="hidden" id="certEditIndex">
+          <div class="form-group">
+            <label for="certStudentId">Student *</label>
+            <select id="certStudentId" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="certTitle">Certificate Title *</label>
+            <input type="text" id="certTitle" class="form-control" required placeholder="e.g. Red Belt Grading Certificate">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="certDate">Award Date *</label>
+              <input type="date" id="certDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="certType">Type</label>
+              <select id="certType" class="form-control">
+                <option value="belt">Belt</option>
+                <option value="achievement">Achievement</option>
+                <option value="attendance">Attendance</option>
+                <option value="tournament">Tournament</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="certIcon">Icon (emoji)</label>
+            <input type="text" id="certIcon" class="form-control" maxlength="4" value="📜">
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelCertificateModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="modal-overlay" id="galleryModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="galleryModalTitle">Add Gallery Item</h3>
+        <button type="button" class="modal__close" id="closeGalleryModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="galleryForm">
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="galleryId">Item ID</label>
+            <input type="text" id="galleryId" class="form-control" readonly>
+          </div>
+          <div class="form-group">
+            <label for="galleryTitle">Title *</label>
+            <input type="text" id="galleryTitle" class="form-control" required placeholder="Belt Grading Ceremony">
+          </div>
+          <div class="form-group">
+            <label for="galleryImageUrl">Image URL or filename *</label>
+            <input type="text" id="galleryImageUrl" class="form-control" required placeholder="academy_champions.jpg or https://...">
+            <small class="form-hint">Local file: place in <code>images/</code> and enter filename only.</small>
+          </div>
+          <div class="form-group">
+            <label for="galleryCategory">Category *</label>
+            <select id="galleryCategory" class="form-control" required>
+              <option value="training">Training</option>
+              <option value="tournaments">Tournaments</option>
+              <option value="awards">Awards</option>
+              <option value="certificates">Certificates</option>
+              <option value="masters">Masters</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="galleryFeatured"> Featured (taller tile in masonry)
+            </label>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelGalleryModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Gallery Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admission Review Modal -->
+  <div class="modal-overlay" id="admissionReviewModal">
+    <div class="modal modal--wide">
+      <div class="modal__header">
+        <h3 id="admissionReviewTitle">Application Review</h3>
+        <button type="button" class="modal__close" id="closeAdmissionReviewModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body admission-review-body" id="admissionReviewBody"></div>
+      <div class="modal__footer admission-review-footer">
+        <div class="form-group admission-review-note" style="flex:1;margin:0;">
+          <label for="admissionReviewNote">Admin note (optional)</label>
+          <input type="text" id="admissionReviewNote" class="form-control" placeholder="Reason or instructions for applicant">
+        </div>
+        <button type="button" class="btn btn--danger" id="admissionRejectBtn">Reject</button>
+        <button type="button" class="btn btn--success" id="admissionApproveBtn">Approve</button>
+        <button type="button" class="btn btn--outline" id="admissionApproveEnrollBtn" title="Approve and add as student">Approve &amp; Enroll</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Modal -->
+  <div class="modal-overlay" id="achievementModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="achievementModalTitle">Add Achievement</h3>
+        <button type="button" class="modal__close" id="closeAchievementModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="achievementForm">
+        <div class="modal__body">
+          <div class="form-group">
+            <label for="achievementStudentId">Student *</label>
+            <select id="achievementStudentId" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="achievementMedal">Award Title *</label>
+            <input type="text" id="achievementMedal" class="form-control" required placeholder="Karate Maanavar Viruthu – 2026">
+          </div>
+          <div class="form-group">
+            <label for="achievementDescription">Description</label>
+            <textarea id="achievementDescription" class="form-control" rows="3" placeholder="Short award description..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="achievementImageUrl">Certificate Image (filename or URL)</label>
+            <input type="text" id="achievementImageUrl" class="form-control" placeholder="karate_maanavar_2026.png">
+          </div>
+          <div class="form-group">
+            <label for="achievementEvent">Organization / Event</label>
+            <input type="text" id="achievementEvent" class="form-control" placeholder="Japan Shito-Kai Karate-Do India">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="achievementYear">Year *</label>
+              <input type="text" id="achievementYear" class="form-control" required placeholder="2026">
+            </div>
+            <div class="form-group">
+              <label for="achievementLevel">Level *</label>
+              <input type="text" id="achievementLevel" class="form-control" required placeholder="State / National / District">
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelAchievementModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Achievement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Branch Modal -->
+  <div class="modal-overlay" id="branchModal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 id="branchModalTitle">Add Branch</h3>
+        <button type="button" class="modal__close" id="closeBranchModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="branchForm">
+        <div class="modal__body">
+          <input type="hidden" id="branchId">
+          <div class="form-group">
+            <label for="branchName">Branch Name *</label>
+            <input type="text" id="branchName" class="form-control" required placeholder="Namakkal Main Dojo">
+          </div>
+          <div class="form-group">
+            <label for="branchLocation">Location *</label>
+            <input type="text" id="branchLocation" class="form-control" required placeholder="City, State">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="branchInstructor">Instructor</label>
+              <input type="text" id="branchInstructor" class="form-control" placeholder="Kohai Thamaraikannan G">
+            </div>
+            <div class="form-group">
+              <label for="branchTiming">Class Timing</label>
+              <input type="text" id="branchTiming" class="form-control" placeholder="Mon–Sat 6AM–9PM">
+            </div>
+          </div>
+        </div>
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" id="cancelBranchModal">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Branch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
